@@ -1,0 +1,26 @@
+# Python build / cache artefacts. The kernel monorepo's inverted
+# gitignore would have whitelisted only `.py / .toml / .cfg / .md
+# / .txt` so __pycache__ stayed invisible there; now that this
+# tree owns its own .git we need an explicit exclusion block.
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# pytest / mypy / coverage caches
+.pytest_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+
+# Nix build symlinks (if a default.nix lands here later)
+result
+result-*
